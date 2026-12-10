@@ -22,3 +22,15 @@ add_executable(
     hello
     examples/hello.cpp
 )
+
+# Build the TCP server example
+add_executable(
+    tcp_server
+    examples/tcp_server.cpp
+)
+
+# Build the TCP client example
+add_executable(
+    tcp_client
+    examples/tcp_client.cpp
+)
