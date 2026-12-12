@@ -34,3 +34,8 @@ add_executable(
     tcp_client
     examples/tcp_client.cpp
 )
+
+add_executable(nonblocking_server examples/nonblocking_server.cpp)
+
+find_package(Threads REQUIRED)
+target_link_libraries(nonblocking_server PRIVATE Threads::Threads)
