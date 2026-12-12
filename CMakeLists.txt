@@ -39,3 +39,15 @@ add_executable(nonblocking_server examples/nonblocking_server.cpp)
 
 find_package(Threads REQUIRED)
 target_link_libraries(nonblocking_server PRIVATE Threads::Threads)
+
+# Build the select-based server
+add_executable(
+    select_server
+    examples/select_server.cpp
+)
+
+# Build the poll-based server
+add_executable(
+    poll_server
+    examples/poll_server.cpp
+)
