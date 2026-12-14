@@ -51,3 +51,9 @@ add_executable(
     poll_server
     examples/poll_server.cpp
 )
+
+# Build the epoll-based server
+add_executable(
+    epoll_server
+    examples/epoll_server.cpp
+)
