@@ -57,3 +57,40 @@ add_executable(
     epoll_server
     examples/epoll_server.cpp
 )
+
+# # Build the MiniMuduo core library
+# add_library(
+#     minimuduo STATIC
+#     src/Channel.cpp
+#     src/EPollPoller.cpp
+#     src/EventLoop.cpp
+# )
+
+# target_include_directories(
+#     minimuduo PUBLIC
+#     ${CMAKE_CURRENT_SOURCE_DIR}/include
+# )
+
+# # Build the Reactor demo
+# add_executable(
+#     reactor_demo
+#     examples/reactor_demo.cpp
+# )
+
+# target_link_libraries(
+#     reactor_demo PRIVATE minimuduo
+# )
+
+add_library(minimuduo
+    src/Channel.cpp
+    src/EPollPoller.cpp
+    src/EventLoop.cpp
+)
+
+target_include_directories(minimuduo PUBLIC
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+add_executable(reactor_demo examples/reactor_demo.cpp)
+
+target_link_libraries(reactor_demo PRIVATE minimuduo)
