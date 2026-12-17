@@ -85,6 +85,9 @@ add_library(minimuduo
     src/Channel.cpp
     src/EPollPoller.cpp
     src/EventLoop.cpp
+    src/InetAddress.cpp
+    src/Socket.cpp
+    src/Acceptor.cpp
 )
 
 target_include_directories(minimuduo PUBLIC
@@ -94,3 +97,13 @@ target_include_directories(minimuduo PUBLIC
 add_executable(reactor_demo examples/reactor_demo.cpp)
 
 target_link_libraries(reactor_demo PRIVATE minimuduo)
+
+# Build the Acceptor demo
+add_executable(
+    acceptor_demo
+    examples/acceptor_demo.cpp
+)
+
+target_link_libraries(
+    acceptor_demo PRIVATE minimuduo
+)
